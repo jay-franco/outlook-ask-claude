@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   "Email ID for Claude" - Outlook add-in manifest.
-  Hosted on GitHub Pages from jay-franco/outlook-email-id.
+  Hosted on GitHub Pages from jay-franco/outlook-ask-claude.
 -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -14,9 +14,9 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Email ID for Claude"/>
   <Description DefaultValue="Shows the Graph message ID of the open email so it can be handed to Claude."/>
-  <IconUrl DefaultValue="https://jay-franco.github.io/outlook-email-id/icon-64.png"/>
-  <HighResolutionIconUrl DefaultValue="https://jay-franco.github.io/outlook-email-id/icon-128.png"/>
-  <SupportUrl DefaultValue="https://jay-franco.github.io/outlook-email-id/"/>
+  <IconUrl DefaultValue="https://jay-franco.github.io/outlook-ask-claude/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://jay-franco.github.io/outlook-ask-claude/icon-128.png"/>
+  <SupportUrl DefaultValue="https://jay-franco.github.io/outlook-ask-claude/"/>
   <AppDomains>
     <AppDomain>https://jay-franco.github.io</AppDomain>
   </AppDomains>
@@ -31,7 +31,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://jay-franco.github.io/outlook-email-id/taskpane.html"/>
+        <SourceLocation DefaultValue="https://jay-franco.github.io/outlook-ask-claude/taskpane.html"/>
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -96,13 +96,13 @@
       </Hosts>
       <Resources>
         <bt:Images>
-          <bt:Image id="icon16" DefaultValue="https://jay-franco.github.io/outlook-email-id/icon-16.png"/>
-          <bt:Image id="icon32" DefaultValue="https://jay-franco.github.io/outlook-email-id/icon-32.png"/>
-          <bt:Image id="icon80" DefaultValue="https://jay-franco.github.io/outlook-email-id/icon-80.png"/>
+          <bt:Image id="icon16" DefaultValue="https://jay-franco.github.io/outlook-ask-claude/icon-16.png"/>
+          <bt:Image id="icon32" DefaultValue="https://jay-franco.github.io/outlook-ask-claude/icon-32.png"/>
+          <bt:Image id="icon80" DefaultValue="https://jay-franco.github.io/outlook-ask-claude/icon-80.png"/>
         </bt:Images>
         <bt:Urls>
-          <bt:Url id="taskpaneUrl" DefaultValue="https://jay-franco.github.io/outlook-email-id/taskpane.html"/>
-          <bt:Url id="commandsUrl" DefaultValue="https://jay-franco.github.io/outlook-email-id/commands.html"/>
+          <bt:Url id="taskpaneUrl" DefaultValue="https://jay-franco.github.io/outlook-ask-claude/taskpane.html"/>
+          <bt:Url id="commandsUrl" DefaultValue="https://jay-franco.github.io/outlook-ask-claude/commands.html"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="groupLabel" DefaultValue="Claude"/>
