@@ -16,10 +16,11 @@
         );
 
         const prompt =
+          `Let's discuss this email.\n\n` +
           `Email: "${item.subject || "(no subject)"}"\n` +
-          `Open it with the Microsoft 365 connector: mail:///messages/${restId}\n\n`;
+          `Open it with the Microsoft 365 connector: mail:///messages/${restId}`;
 
-        // claude.ai prefills the composer from ?q=; you type the request and press Send.
+        // claude.ai prefills the composer from ?q=; edit if you like, then press Send.
         const url = "https://claude.ai/new?q=" + encodeURIComponent(prompt);
 
         try {
