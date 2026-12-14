@@ -1,13 +1,24 @@
-# Email ID for Claude
+# Ask Claude for Outlook
 
-Outlook add-in that shows the open email's Graph message ID (the `AAMk…` form the Microsoft 365 connector can open) and its internet Message-ID, with copy buttons and an "Ask Claude about this email" button that opens a new claude.ai chat with the prompt prefilled.
+Outlook add-in that puts a **Claude** group on the ribbon when you read an email:
 
-Served by GitHub Pages at https://jay-franco.github.io/outlook-ask-claude/
+- **Ask Claude** opens a new claude.ai chat prefilled with "Let's discuss this email." plus the email's subject and ID, so Claude can open it with the Microsoft 365 connector. Edit if you like, then press Send.
+- **Email ID** opens a pane showing the email's Graph message ID (the `AAMk…` form Claude can open directly) and its internet Message-ID, with copy buttons. Paste the ID into an existing Claude chat.
 
 ## Install for yourself
-Outlook on the web → Get Add-ins → My add-ins → Custom add-ins → Add from file → `manifest.xml`.
 
-## Install for others
-M365 admin center → Settings → Integrated apps → Upload custom apps → Office Add-in → `manifest.xml`.
+1. Download the manifest: [manifest.xml](https://raw.githubusercontent.com/jay-franco/outlook-ask-claude/main/manifest.xml) (right-click → Save link as).
+2. Open **[Outlook add-ins → My add-ins](https://aka.ms/olksideload)** (opens Outlook on the web).
+3. Under **Custom add-ins**, choose **Add a custom add-in → Add from file** and pick `manifest.xml`.
+
+The add-in then appears in Outlook on the web, new Outlook and classic Outlook on the same account.
+
+If **Add from file** is missing, your tenant blocks self-installed add-ins; ask an admin to deploy it (below).
+
+## Install for others (admin)
+
+[M365 admin center → Integrated apps](https://admin.microsoft.com/#/Settings/IntegratedApps) → Upload custom apps → Office Add-in → upload `manifest.xml` → assign users. Can take a few hours to appear.
+
+## Privacy
 
 No secrets live here: the email ID never leaves Outlook except in the Claude link you open.
