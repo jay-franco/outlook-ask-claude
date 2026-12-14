@@ -9,7 +9,7 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>a54b9174-00e0-4417-b260-0ccfeb117695</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.1.0.0</Version>
   <ProviderName>Jay Franco</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Email ID for Claude"/>
@@ -52,10 +52,26 @@
       <Hosts>
         <Host xsi:type="MailHost">
           <DesktopFormFactor>
+            <FunctionFile resid="commandsUrl"/>
             <ExtensionPoint xsi:type="MessageReadCommandSurface">
               <OfficeTab id="TabDefault">
                 <Group id="claudeIdGroup">
                   <Label resid="groupLabel"/>
+                  <Control xsi:type="Button" id="askClaudeButton">
+                    <Label resid="askLabel"/>
+                    <Supertip>
+                      <Title resid="askLabel"/>
+                      <Description resid="askDesc"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="icon16"/>
+                      <bt:Image size="32" resid="icon32"/>
+                      <bt:Image size="80" resid="icon80"/>
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>askClaude</FunctionName>
+                    </Action>
+                  </Control>
                   <Control xsi:type="Button" id="claudeIdButton">
                     <Label resid="buttonLabel"/>
                     <Supertip>
@@ -86,12 +102,15 @@
         </bt:Images>
         <bt:Urls>
           <bt:Url id="taskpaneUrl" DefaultValue="https://jay-franco.github.io/outlook-email-id/taskpane.html"/>
+          <bt:Url id="commandsUrl" DefaultValue="https://jay-franco.github.io/outlook-email-id/commands.html"/>
         </bt:Urls>
         <bt:ShortStrings>
           <bt:String id="groupLabel" DefaultValue="Claude"/>
           <bt:String id="buttonLabel" DefaultValue="Email ID"/>
+          <bt:String id="askLabel" DefaultValue="Ask Claude"/>
         </bt:ShortStrings>
         <bt:LongStrings>
+          <bt:String id="askDesc" DefaultValue="Open a new Claude chat about this email, with its ID filled in."/>
           <bt:String id="buttonDesc" DefaultValue="Show and copy this email's ID so Claude can open it."/>
         </bt:LongStrings>
       </Resources>

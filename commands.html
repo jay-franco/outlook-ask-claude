@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Email ID for Claude - commands</title>
+  <!-- Hidden page that runs the ribbon's no-pane buttons. -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script>
+    function askClaude(event) {
+      try {
+        const mailbox = Office.context.mailbox;
+        const item = mailbox.item;
+        const restId = mailbox.convertToRestId(
+          item.itemId,
+          Office.MailboxEnums.RestVersion.v2_0
+        );
+
+        const prompt =
+          `Email: "${item.subject || "(no subject)"}"\n` +
+          `Open it with the Microsoft 365 connector: mail:///messages/${restId}\n\n`;
+
+        // claude.ai prefills the composer from ?q=; you type the request and press Send.
+        const url = "https://claude.ai/new?q=" + encodeURIComponent(prompt);
+
+        try {
+          Office.context.ui.openBrowserWindow(url);
+        } catch {
+          window.open(url, "_blank");
+        }
+      } catch (err) {
+        Office.context.mailbox.item.notificationMessages.replaceAsync("askClaudeError", {
+          type: Office.MailboxEnums.ItemNotificationMessageType.ErrorMessage,
+          message: ("Couldn't open Claude: " + (err && err.message ? err.message : err)).slice(0, 150)
+        });
+      }
+      event.completed();
+    }
+
+    // Older Outlook clients look the function up by its global name;
+    // newer ones use Office.actions.associate. Register it both ways.
+    window.askClaude = askClaude;
+    Office.onReady(() => {
+      if (Office.actions && Office.actions.associate) {
+        Office.actions.associate("askClaude", askClaude);
+      }
+    });
+  </script>
+</head>
+<body></body>
+</html>
