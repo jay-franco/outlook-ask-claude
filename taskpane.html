@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email ID for Claude</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    body { font: 13px "Segoe UI", system-ui, sans-serif; margin: 12px; color: #222; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #666; margin-top: 12px; }
+    .subject { font-weight: 600; margin-top: 2px; }
+    code { display: block; word-break: break-all; background: #f4f4f4; padding: 6px; border-radius: 4px; font-size: 11px; margin-top: 4px; }
+    button { margin-top: 8px; padding: 6px 12px; border: 0; border-radius: 4px; background: #0f6cbd; color: #fff; cursor: pointer; }
+    button.secondary { background: #e6e6e6; color: #222; }
+    textarea { width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; padding: 6px; border: 1px solid #ccc; border-radius: 4px; resize: vertical; }
+    #status { margin-top: 8px; color: #107c10; min-height: 1em; }
+  </style>
+</head>
+<body>
+  <div class="label">Email</div>
+  <div class="subject" id="subject">Loading…</div>
+
+  <div class="label">Ask Claude</div>
+  <textarea id="ask" rows="3" placeholder="Summarize this email">Summarize this email</textarea>
+  <button id="askClaude">Ask Claude about this email</button>
+
+  <div class="label">Message ID (give this to Claude)</div>
+  <code id="restId"></code>
+  <button id="copyRest">Copy message ID</button>
+
+  <div class="label">Internet Message-ID</div>
+  <code id="internetId"></code>
+  <button id="copyInternet" class="secondary">Copy Message-ID</button>
+
+  <div id="status"></div>
+
+  <script>
+    Office.onReady(() => {
+      // When the pane is pinned, re-render whenever you click a different email.
+      Office.context.mailbox.addHandlerAsync(Office.EventType.ItemChanged, render);
+      document.getElementById("copyRest").onclick = () => copy("restId");
+      document.getElementById("copyInternet").onclick = () => copy("internetId");
+      document.getElementById("askClaude").onclick = askClaude;
+      render();
+    });
+
+    function render() {
+      const item = Office.context.mailbox.item;
+      const set = (id, text) => (document.getElementById(id).textContent = text);
+      document.getElementById("status").textContent = "";
+
+      if (!item) {
+        set("subject", "No email selected");
+        set("restId", "");
+        set("internetId", "");
+        return;
+      }
+
+      // item.itemId is an EWS-format ID on desktop/web; convert it to the
+      // REST/Graph form (AAMk…) that the Outlook connector can open directly.
+      const restId = Office.context.mailbox.convertToRestId(
+        item.itemId,
+        Office.MailboxEnums.RestVersion.v2_0
+      );
+
+      set("subject", item.subject || "(no subject)");
+      set("restId", restId);
+      set("internetId", item.internetMessageId || "");
+    }
+
+    function askClaude() {
+      const restId = document.getElementById("restId").textContent;
+      if (!restId) return;
+      const subject = document.getElementById("subject").textContent;
+      const ask = document.getElementById("ask").value.trim() || "Summarize this email";
+
+      const prompt =
+        `${ask}\n\n` +
+        `Email: "${subject}"\n` +
+        `Open it with the Microsoft 365 connector: mail:///messages/${restId}`;
+
+      // claude.ai prefills the composer from ?q= (you still press Send).
+      // Prompts longer than ~14,000 characters get cut off; ours stay far below that.
+      const url = "https://claude.ai/new?q=" + encodeURIComponent(prompt);
+
+      try {
+        // Opens the system browser from classic, new and web Outlook.
+        Office.context.ui.openBrowserWindow(url);
+      } catch {
+        window.open(url, "_blank");
+      }
+      document.getElementById("status").textContent = "Opened Claude.";
+    }
+
+    async function copy(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Older Outlook webviews block the Clipboard API; fall back to execCommand.
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      document.getElementById("status").textContent = "Copied.";
+    }
+  </script>
+</body>
+</html>
